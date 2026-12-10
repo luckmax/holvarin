@@ -1,0 +1,21 @@
+/* Holvarin motion layer styles (see holvarin-fx.js) */
+html[data-hfx]:not(.fx-off):not(.fx-ready) .hero h1 { visibility: hidden; }
+.fx-line { padding-bottom: 0.06em; }
+
+/* rolling digits: one 1em-tall window per digit, a strip of 0-9 sliding inside it */
+.fx-roll { display: inline-flex; line-height: 1; height: 1em; overflow: hidden; }
+.fx-digit { display: inline-block; height: 1em; overflow: hidden; width: 0.62em; text-align: center; }
+.fx-strip { display: block; white-space: pre; line-height: 1; transition: transform 0.55s cubic-bezier(.2,.8,.2,1); }
+.fx-sep { display: inline-block; width: 0.3em; text-align: center; }
+
+/* cursor spotlight */
+.fx-spot { position: relative; isolation: isolate; }
+.fx-spot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: radial-gradient(420px circle at var(--fx-x, 50%) var(--fx-y, 50%), rgba(54, 96, 138, 0.10), transparent 60%);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.alert.fx-spot::after { background: radial-gradient(360px circle at var(--fx-x, 50%) var(--fx-y, 50%), rgba(245, 165, 36, 0.12), transparent 60%); }
+.fx-spot:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { .fx-strip { transition: none; } .fx-spot::after { display: none; } }

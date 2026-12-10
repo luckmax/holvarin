@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="en" data-hfx="b" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -118,6 +118,21 @@
   #start .panel { --p-h: 440px; background: #eef2f6; }
   @media (max-width: 639px) { #start .panel { --p-h: 300px; } }
 </style>
+<link rel="stylesheet" href="assets/fx/lenis.css">
+<link rel="stylesheet" href="assets/fx/holvarin-fx.css">
+<style>
+  .hero__kicker .dot { background: #f5a524; }
+  [data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-left-color: #f5a524; }
+  .ground-inverse .rows__value, .ground-inverse .ref { color: var(--muted); }
+  .ground-inverse .t-label { color: #f5a524; }
+  .ground-inverse .field :is(input, textarea) { background: #12304d; border-color: #2c4560; color: #fff; }
+  .ground-inverse .mo-pc__visual--lit { --ground-bg: #12304d; }
+  .ground-inverse .mo-wh .mo-w { color: color-mix(in oklab, #fff 40%, #0b1f33); }
+  .ground-inverse .mo-wh .mo-w.is-on { color: #fff; }
+  .ground-inverse .mo-wh strong .mo-w.is-on { color: #f5a524; }
+  .ground-surface .panel, .ground-surface #service .panel { background: #e3e9ef; }
+  .ground-inverse .draft, .ground-inverse .mail { --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted); --line: color-mix(in oklab, var(--ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--ink) 20%, transparent); color: var(--ink); }
+</style>
 </head>
 <body>
 <!-- type: service
@@ -144,7 +159,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>CRA reporting applies since 11 September 2026</p>
@@ -178,7 +193,7 @@
     </div></div>
   </section>
 
-  <section class="section" id="clock" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="clock-h">
+  <section class="section ground-inverse" id="clock" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="clock-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
         <h2 id="clock-h">Three CRA deadlines after an exploited flaw</h2>
@@ -237,7 +252,7 @@
     </div>
   </section>
 
-  <section class="section" id="rules" aria-labelledby="rules-h">
+  <section class="section ground-surface" id="rules" aria-labelledby="rules-h">
     <div class="wrap grid grid--top">
       <div class="span-6 stack-5">
         <div class="section-head">
@@ -364,7 +379,7 @@
     </div>
   </section>
 
-  <section class="section statement" id="why" data-moment="word-highlight" aria-label="Why Holvarin">
+  <section class="section ground-inverse statement" id="why" data-moment="word-highlight" aria-label="Why Holvarin">
     <div class="wrap">
       <p class="t-label">Why we exist</p>
       <p class="mo-wh__text">A large manufacturer has a team whose whole job is this. A ten-person hardware company has a firmware lead doing three other jobs. The CRA asks the same of both, so we do the watching and the paperwork, and <strong>you keep building</strong>.</p>
@@ -406,7 +421,7 @@
     </div>
   </section>
 
-  <section class="section" id="faq" aria-labelledby="faq-h">
+  <section class="section ground-surface" id="faq" aria-labelledby="faq-h">
     <div class="wrap grid grid--top">
       <div class="span-5 stack-5">
         <div class="section-head">
@@ -433,7 +448,7 @@
       </div>
     </div>
   </section>
-  <section class="section" id="contact" aria-labelledby="contact-h">
+  <section class="section ground-inverse" id="contact" aria-labelledby="contact-h">
       <div class="wrap grid grid--top">
         <div class="span-5 stack-5">
           <h2 id="contact-h">Tell us what you make</h2>
@@ -486,11 +501,16 @@
   </div>
 </footer>
 <script>
-{const el=document.getElementById('cd'),bar=document.getElementById('bar');const total=24*3600;let left=14*3600+52*60+7;const fmt=n=>String(n).padStart(2,'0');const draw=()=>{el.textContent=fmt(Math.floor(left/3600))+':'+fmt(Math.floor(left%3600/60))+':'+fmt(left%60);bar.style.transform='scaleX('+((total-left)/total).toFixed(4)+')'};draw();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{left=left>0?left-1:total;draw()},1000)}}
+{const el=document.getElementById('cd'),bar=document.getElementById('bar');const total=24*3600;let left=14*3600+52*60+7;const fmt=n=>String(n).padStart(2,'0');const draw=()=>{{const v=fmt(Math.floor(left/3600))+':'+fmt(Math.floor(left%3600/60))+':'+fmt(left%60);el.__roll?el.__roll(v):el.textContent=v};bar.style.transform='scaleX('+((total-left)/total).toFixed(4)+')'};draw();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{left=left>0?left-1:total;draw()},1000)}}
 </script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
+<script src="assets/fx/gsap.min.js" defer></script>
+<script src="assets/fx/ScrollTrigger.min.js" defer></script>
+<script src="assets/fx/SplitText.min.js" defer></script>
+<script src="assets/fx/lenis.min.js" defer></script>
+<script src="assets/fx/holvarin-fx.js" defer></script>
 </body>
 </html>
