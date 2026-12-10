@@ -106,7 +106,7 @@
   #rules .panel { --p-h: 520px; background: #eef2f6; }
   #rules .ui-doc { padding-right: 0; } #rules .ui-doc__note { position: static; width: auto; margin-top: 12px; }
   .mail { max-width: 460px; }
-  @media (max-width: 639px) { #rules .panel { --p-h: 360px; } }
+  @media (max-width: 639px) { #rules .panel { --p-h: 520px; } }
 
   /* service cards */
   #service .panel { --p-h: 300px; background: #eef2f6; }
@@ -133,6 +133,35 @@
   .ground-surface .panel, .ground-surface #service .panel { background: #e3e9ef; }
   .ground-inverse .draft, .ground-inverse .mail { --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted); --line: color-mix(in oklab, var(--ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--ink) 20%, transparent); color: var(--ink); }
 </style>
+<style>
+  /* polish pass: sections size to their content (no forced full-screen gaps), except the hero and the two scroll moments */
+  main > section.section:not([data-moment]) { height: auto; min-height: 0; padding: clamp(96px, 9vw, 136px) 0; display: block; }
+  main > section.section:not([data-moment]) > .wrap { height: auto; }
+  #service.g2 > .wrap { display: flex; flex-direction: column; gap: var(--s-7); }
+  #service .card--open > .panel { flex: none; }
+  @media (min-width: 640px) { #service .panel { --p-h: 400px; } }
+  @media (max-width: 639px) { main > section.section:not([data-moment]) { padding: 72px 0; } }
+  /* bigger logo */
+  .nav__logo img { height: 44px; }
+  @media (max-width: 639px) { .nav__logo img { height: 32px; } .nav__logo .mark:not(.mark--initial) { width: auto; height: auto; } }
+  /* footer: a compact navy band that closes the navy rhythm */
+  footer.footer.closing { height: auto; min-height: 0; display: block; padding: 88px 0 40px; border-top: 1px solid #1f3a57; }
+  footer.closing > .wrap { height: auto; display: block; }
+  footer.closing .closing__links { gap: 64px; }
+  footer.closing .footer__brand { display: flex; flex-direction: column; gap: 20px; }
+  footer.closing .nav__logo img { height: 52px; }
+  footer.closing .footer__lede { color: #b4c3d2; font-size: var(--t-lead); max-width: 26ch; margin: 0; }
+  footer.closing .footer__col h3 { color: #f5a524; }
+  footer.closing .footer__col a { color: #fff; }
+  footer.closing .footer__col a:hover { color: #f5a524; }
+  footer.closing .footer__legal { border-top: 1px solid #1f3a57; padding-top: 24px; color: #8fa3b8; }
+  @media (max-width: 639px) { footer.footer.closing { padding: 64px 0 32px; } footer.closing .nav__logo img { height: 44px; } footer.closing .closing__links { gap: 40px; } }
+  @media (max-width: 639px) {
+    #clock .mo-pc__visual--lit { height: auto !important; max-height: none !important; aspect-ratio: auto !important; overflow: visible; padding: 12px; }
+    #clock .draft dl > div { grid-template-columns: 104px 1fr; }
+    #service .panel { --p-h: 230px; }
+  }
+</style>
 </head>
 <body>
 <!-- type: service
@@ -142,7 +171,7 @@
 <header class="nav nav--split">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="Holvarin home"><img src="img/holvarin-logo-notagline-navy.svg" alt="Holvarin" width="190" height="30"></a>
+    <a class="nav__logo" href="#top" aria-label="Holvarin home"><img src="img/holvarin-logo-notagline-navy.svg" alt="Holvarin" width="137" height="40"></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#clock">Deadlines</a></div>
       <div class="nav__item"><a class="nav__link" href="#service">Service</a></div>
@@ -453,7 +482,7 @@
         <div class="span-5 stack-5">
           <h2 id="contact-h">Tell us what you make</h2>
           <p class="t-lead">A few lines on your devices, the EU countries you sell in and how your firmware is built. We reply within one business day.</p>
-          <p>Prefer email? Write to <a class="link" href="mailto:hello@holvarin.com">hello@holvarin.com</a>.</p>
+          <p>Prefer email? Write to <a class="link" href="mailto:hello@holvarin.com">hello@holvarin.com</a></p>
           <p class="t-small muted">Your details are used only to answer you. No newsletter, no tracking.</p>
         </div>
         <form class="form span-6 start-7" action="https://formsubmit.co/hello@holvarin.com" method="post" data-endpoint="https://formsubmit.co/ajax/hello@holvarin.com" data-sent="Your enquiry is in. We reply within one business day." novalidate>
@@ -481,12 +510,12 @@
   </section>
 </main>
 
-<footer class="footer closing footer--links">
+<footer class="footer closing footer--links ground-inverse">
   <div class="wrap">
     <div class="closing__links">
       <div class="grid">
-        <div class="span-4 stack-5">
-          <a class="nav__logo" href="#top" aria-label="Holvarin home"><img src="img/holvarin-logo-notagline-navy.svg" alt="Holvarin" width="216" height="34"></a>
+        <div class="span-4 footer__brand">
+          <a class="nav__logo" href="#top" aria-label="Holvarin home"><img src="img/holvarin-logo-notagline-white.svg" alt="Holvarin" width="178" height="52"></a>
           <p class="footer__lede">Product security, always on watch.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Deadlines</h3><ul><li><a href="#clock">The three reports</a></li><li><a href="#rules">The rules</a></li></ul></div>
