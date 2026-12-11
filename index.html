@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Holvarin: CRA vulnerability reporting for connected-device makers</title>
-<meta name="description" content="Holvarin tracks the software inside your firmware, checks it against new advisories every day and drafts your EU Cyber Resilience Act reports before the 24-hour deadline.">
+<meta name="description" content="Holvarin checks the libraries in your firmware every day for actively exploited vulnerabilities, alerts you the same day your build is hit, and drafts your EU Cyber Resilience Act reports before the 24-hour deadline.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Holvarin: CRA vulnerability reporting for connected-device makers">
-<meta property="og:description" content="We watch what is inside your firmware and draft your ENISA reports before the 24-hour deadline.">
+<meta property="og:description" content="We watch your firmware for actively exploited vulnerabilities, alert you the same day and draft your ENISA reports before the 24-hour deadline.">
 <meta property="og:image" content="https://holvarin.com/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -193,7 +193,7 @@
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>CRA reporting applies since 11 September 2026</p>
         <h1 id="hero-h">An exploited flaw in your device starts a 24&#8209;hour clock.</h1>
-        <p class="hero__lead">Holvarin is outsourced product security for connected-device makers selling in the EU. We watch every component in your firmware and draft the ENISA report before the deadline.</p>
+        <p class="hero__lead">Holvarin is outsourced product security for connected-device makers selling in the EU. We check your firmware every day for actively exploited vulnerabilities, alert you the same day, and draft the ENISA report before the deadline.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#contact">Contact us<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#clock">See the deadlines</a>
@@ -324,45 +324,15 @@
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3>An SBOM for every firmware release</h3>
-            <p>A software bill of materials for every firmware version you ship, in CycloneDX or SPDX, updated with each release.</p>
-            <div class="panel panel--device">
-              <div class="stage"><div class="at-corner" style="--ax:24px;--ay:28px">
-                <div class="ui ui-panel ui-win" data-ui="window" data-open="Checking" data-work="Checking" data-done="Checked">
-                  <div class="ui-win__bar">
-                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="ui-win__crumb">Garden Hub <i>/</i> <b>Firmware 3.2.1</b></span>
-                    <span class="ui-spacer"></span>
-                  </div>
-                  <div class="ui-win__body">
-                    <div class="ui-win__main">
-                      
-                      <ul class="ui-win__rows">
-                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">LW</span><span class="ui-win__who">libwebp</span><span class="ui-win__sub">1.2.4</span><span class="ui-win__st is-you" data-st>Exploited</span><span class="ui-win__age">now</span></li>
-                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LK</span><span class="ui-win__who">Linux kernel</span><span class="ui-win__sub">5.15.148</span><span class="ui-win__st is-done" data-st>Checked</span><span class="ui-win__age">1h</span></li>
-                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">BB</span><span class="ui-win__who">BusyBox</span><span class="ui-win__sub">1.36.1</span><span class="ui-win__st is-done" data-st>Checked</span><span class="ui-win__age">1h</span></li>
-                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">OS</span><span class="ui-win__who">OpenSSL</span><span class="ui-win__sub">3.0.13</span><span class="ui-win__st is-done" data-st>Checked</span><span class="ui-win__age">1h</span></li>
-                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">MT</span><span class="ui-win__who">Mbed TLS</span><span class="ui-win__sub">2.28.8</span><span class="ui-win__st is-done" data-st>Checked</span><span class="ui-win__age">1h</span></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3>Vulnerability checks every day</h3>
-            <p>Your components against the NVD, the EU Vulnerability Database, CISA&rsquo;s exploited list and your chip vendor&rsquo;s notes.</p>
+            <h3>Exploited-flaw checks every day</h3>
+            <p>Every library in every firmware version you still ship, checked daily against the lists of actively exploited vulnerabilities, plus vendor and chip-maker advisories.</p>
             <div class="panel">
-              <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "ground": "none", "motion": {"pulse": "none"}, "alt": "Advisories from the NVD, the EU Vulnerability Database, CISA's exploited list, GitHub and chip vendors are matched against your SBOM, which raises an alert.", "sources": [{"label": "NVD", "icon": "ui:database", "sub": "US"}, {"label": "EUVD", "icon": "ui:landmark", "sub": "ENISA"}, {"label": "CISA KEV", "icon": "ui:shield-alert", "sub": "Exploited"}, {"label": "GitHub", "icon": "github", "sub": "Advisories"}, {"label": "Chip vendors", "icon": "ui:cpu", "sub": "SDK notes"}], "target": {"label": "Your SBOM", "icon": "ui:list-checks"}, "then": {"label": "Alert", "icon": "ui:bell-ring", "meta": "same day"}}</script></div>
+              <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "ground": "none", "motion": {"pulse": "none"}, "alt": "CISA's known exploited list, the EU Vulnerability Database's exploited list, chip vendor and GitHub advisories and the NVD are matched against the libraries in your firmware, which raises a same-day alert.", "sources": [{"label": "CISA KEV", "icon": "ui:shield-alert", "sub": "Exploited"}, {"label": "EUVD", "icon": "ui:landmark", "sub": "Exploited"}, {"label": "Chip vendors", "icon": "ui:cpu", "sub": "SDK notes"}, {"label": "GitHub", "icon": "github", "sub": "Advisories"}, {"label": "NVD", "icon": "ui:database", "sub": "All CVEs"}], "target": {"label": "Your firmware", "icon": "ui:list-checks"}, "then": {"label": "Alert", "icon": "ui:bell-ring", "meta": "same day"}}</script></div>
             </div>
           </article>
-        </div>
-      </div>
-      <div class="grid">
         <article class="card card--row card--open span-6">
-          <h3>Alerts only when your build is hit</h3>
-          <p>We first check your build is really affected: the version, the configuration, whether the code is used.</p>
+          <h3>A same-day alert when your build is hit</h3>
+          <p>Before we alert you, we check your build is really affected: the version, the configuration, whether the code is used. No flood of maybe-relevant CVEs.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:24px">
               <div class="ui ui-notify" data-ui="notify">
@@ -375,9 +345,12 @@
             </div></div>
           </div>
         </article>
+        </div>
+      </div>
+      <div class="grid">
         <article class="card card--row card--open span-6">
-          <h3>Report drafts you approve</h3>
-          <p>You stay the manufacturer and submit from your own ENISA account. We set that account up before you need it.</p>
+          <h3>The 24-hour, 72-hour and final reports, drafted</h3>
+          <p>We draft each CRA report with your team. You stay the manufacturer and submit from your own ENISA account, which we set up before you need it.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:24px">
               <div class="ui ui-panel ui-cursor" data-ui="cursor">
@@ -404,6 +377,33 @@
             </div></div>
           </div>
         </article>
+          <article class="card card--row card--open span-6">
+            <h3>Starts from the list you already have</h3>
+            <p>A plain library list, your build&rsquo;s dependency file or an SBOM you already make is enough. No list yet? We build one from a firmware image.</p>
+            <div class="panel panel--device">
+              <div class="stage"><div class="at-corner" style="--ax:24px;--ay:28px">
+                <div class="ui ui-panel ui-win" data-ui="window" data-open="Checking" data-work="Checking" data-done="Checked">
+                  <div class="ui-win__bar">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-win__crumb">Garden Hub <i>/</i> <b>Firmware 3.2.1</b></span>
+                    <span class="ui-spacer"></span>
+                  </div>
+                  <div class="ui-win__body">
+                    <div class="ui-win__main">
+                      
+                      <ul class="ui-win__rows">
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">LW</span><span class="ui-win__who">libwebp</span><span class="ui-win__sub">1.2.4</span><span class="ui-win__st is-you" data-st>Exploited</span><span class="ui-win__age">now</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LK</span><span class="ui-win__who">Linux kernel</span><span class="ui-win__sub">5.15.148</span><span class="ui-win__st is-done" data-st>Checked</span><span class="ui-win__age">1h</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">BB</span><span class="ui-win__who">BusyBox</span><span class="ui-win__sub">1.36.1</span><span class="ui-win__st is-done" data-st>Checked</span><span class="ui-win__age">1h</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">OS</span><span class="ui-win__who">OpenSSL</span><span class="ui-win__sub">3.0.13</span><span class="ui-win__st is-done" data-st>Checked</span><span class="ui-win__age">1h</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">MT</span><span class="ui-win__who">Mbed TLS</span><span class="ui-win__sub">2.28.8</span><span class="ui-win__st is-done" data-st>Checked</span><span class="ui-win__age">1h</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
       </div>
     </div>
   </section>
@@ -424,7 +424,7 @@
         </div>
         <ul class="rows steps-list">
           <li><span class="rows__name">1. A first call<small>What you sell in the EU and which firmware versions are still in the field.</small></span></li>
-          <li><span class="rows__name">2. Your first SBOM<small>Send a firmware image or your build&rsquo;s dependency list. We return the components and their known flaws, in plain language.</small></span></li>
+          <li><span class="rows__name">2. Your component list<small>Send the library list you already have, an SBOM, or a firmware image. We tell you which known flaws matter and which are exploited, in plain language.</small></span></li>
           <li><span class="rows__name">3. Reporting set up<small>Your ENISA account registered and an approver named, so nobody hunts for a login at hour 20. Then the daily watch starts.</small></span></li>
         </ul>
       </div>
@@ -439,7 +439,7 @@
             <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
             <ul class="ui-checks__list">
               <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">List models sold in the EU</span></li>
-              <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">SBOM for firmware 3.2.1</span></li>
+              <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Component list for firmware 3.2.1</span></li>
               <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Known flaws explained</span></li>
               <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">ENISA account registered</span></li>
               <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Report approver named</span></li>
